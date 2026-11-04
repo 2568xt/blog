@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 810" width="680" height="810" role="img" aria-labelledby="title desc">
+  <title id="title">Super-agent 的任务分派与消息续接</title>
+  <desc id="desc">职责示意：入口接收群聊、GitHub 和 CI 事件。新工作交给 Router 判断，已有任务的跟进按订阅关联送达。两个 Worker 分别处理上传修复和文档修改，任务记录保留归属、状态与输入，再把有用的结果送回原话题。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#777" stroke-width="1.4"/></marker></defs>
+  <rect width="680" height="810" fill="#faf9f6"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">
+    <text x="340" y="42" font-size="25" fill="#656565">从一条消息到持续推进的任务</text>
+    <g fill="#fff" stroke="#bcbab5" stroke-width="1.5">
+      <rect x="65" y="72" width="550" height="82" rx="8"/>
+      <rect x="35" y="220" width="285" height="106" rx="8"/>
+      <rect x="360" y="220" width="285" height="106" rx="8"/>
+      <rect x="65" y="391" width="550" height="91" rx="8"/>
+      <rect x="35" y="548" width="285" height="108" rx="8"/>
+      <rect x="360" y="548" width="285" height="108" rx="8"/>
+      <rect x="65" y="720" width="550" height="59" rx="8"/>
+    </g>
+    <g font-size="27" fill="#222">
+      <text x="340" y="107">群聊 / GitHub / CI</text>
+      <text x="177" y="261">Router 判断新工作</text>
+      <text x="502" y="261">已有任务的跟进</text>
+      <text x="340" y="429">任务记录：归属、状态、待处理输入</text>
+      <text x="177" y="591">Worker A</text>
+      <text x="502" y="591">Worker B</text>
+      <text x="340" y="758">有用的进展与结果 → 原来的话题</text>
+    </g>
+    <g font-size="23" fill="#606060">
+      <text x="340" y="138">先识别来源，过滤无关与重复事件</text>
+      <text x="177" y="301">确认范围，再分派</text>
+      <text x="502" y="301">按订阅关系送达</text>
+      <text x="340" y="465">保留任务身份，关联不同入口</text>
+      <text x="177" y="632">上传修复 · 独立上下文</text>
+      <text x="502" y="632">文档修改 · 独立上下文</text>
+    </g>
+    <g fill="none" stroke="#777" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M340 154V185H177V208"/><path d="M340 185H502V208"/>
+      <path d="M177 326V357H340V379"/><path d="M502 326V357H340"/>
+      <path d="M340 482V514H177V536"/><path d="M340 514H502V536"/>
+      <path d="M177 656V688H340V708"/><path d="M502 656V688H340"/>
+    </g>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 800" width="1040" height="800" role="img" aria-labelledby="title desc">
   <title id="title">Orca 本地 Agent 组织层架构图</title>
-  <desc id="desc">左侧展示单个常驻 Bot 的内部结构：三种唤醒入口（主动对话、Automations、Look around 只读巡检）驱动四类状态载体（SOUL.md、MEMORY.md、Items、Home Chat），挂载本机真实 Agent（Claude Code、Codex、Antigravity）与本地仓库和应用。右侧展示多 Bot 协作与安全边界：Master Bot 与 Coordinator Bot 拆解协调，经独立 Git Worktree 分支的 Worker 执行改代码、跑测试与浏览器自检，由独立审校 Bot（Fresh Eyes）审查 Diff，最终经 Needs you 人工决策闸门确认后才合入或发布。底部对照程序级硬边界与提示词级软约定。</desc>
+  <desc id="desc">左侧展示单个常驻 Bot 的内部结构：三种唤醒入口（主动对话、Automations、Look around 只读巡检）驱动四类状态载体（SOUL.md、MEMORY.md、Items、Home Chat），挂载本机真实 Agent（Claude Code、Codex、Antigravity）与本地仓库和应用。右侧展示多 Bot 协作与安全边界：Master Bot 与 Coordinator Bot 拆解协调，经独立 Git Worktree 分支的 Worker 执行改代码、跑测试与浏览器自检，由独立审校 Bot（Fresh Eyes）审查 Diff，最终经 Needs you 人工确认原语等待拍板。底部对照程序级硬边界（Worktree 隔离、连接器身份与权限、只读巡检与分支保护）与提示词级软约定（PR 审批与合并须指令、Needs you 主动挂起、回源查状态与单次限域）。</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto">
       <path d="M0.5 0.8L7 4L0.5 7.2" fill="none" stroke="#787670" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -116,33 +116,33 @@
 
   <!-- B1: Master Bot + Coordinator Bot -->
   <g fill="#ffffff" stroke="#bcbab5" stroke-width="1.5">
-    <rect x="550" y="146" width="206" height="96" rx="8"/>
-    <rect x="788" y="146" width="206" height="96" rx="8"/>
+    <rect x="550" y="146" width="210" height="96" rx="8"/>
+    <rect x="784" y="146" width="210" height="96" rx="8"/>
   </g>
 
   <!-- Dashed connector between Master Bot and Coordinator Bot -->
-  <path d="M756 194H784" fill="none" stroke="#787670" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <path d="M760 194H780" fill="none" stroke="#787670" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
 
   <g class="sans" text-anchor="middle">
-    <text x="653" y="175" font-size="16" font-weight="700" fill="#191c23">Master Bot</text>
-    <text x="653" y="199" font-size="13.5" fill="#4c5361">统筹全局职责与配置</text>
-    <text x="653" y="221" font-size="12.5" fill="#687080">跨 Bot 请求须经目标聊天点头</text>
+    <text x="655" y="175" font-size="16" font-weight="700" fill="#191c23">Master Bot</text>
+    <text x="655" y="199" font-size="13.5" fill="#4c5361">统筹全局职责与配置</text>
+    <text x="655" y="221" font-size="11.5" fill="#687080">改规则与高风险跨 Bot 动作须经确认</text>
 
-    <text x="891" y="175" font-size="16" font-weight="700" fill="#191c23">Coordinator Bot</text>
-    <text x="891" y="199" font-size="13.5" fill="#4c5361">拆解任务规格 · 维护 Items</text>
-    <text x="891" y="221" font-size="12.5" font-weight="600" fill="#244dd2">不直接改代码，保持主线清爽</text>
+    <text x="889" y="175" font-size="16" font-weight="700" fill="#191c23">Coordinator Bot</text>
+    <text x="889" y="199" font-size="13.5" fill="#4c5361">拆解任务规格 · 维护 Items</text>
+    <text x="889" y="221" font-size="12.5" font-weight="600" fill="#244dd2">不直接改代码，保持主线清爽</text>
   </g>
 
   <!-- Arrow from Coordinator Bot to Worker -->
-  <path d="M891 242V277" fill="none" stroke="#787670" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <text x="879" y="265" class="sans" font-size="12.5" fill="#687080" text-anchor="end">worker-start 派发 / 续发上下文</text>
+  <path d="M889 242V277" fill="none" stroke="#787670" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="877" y="265" class="sans" font-size="12.5" fill="#687080" text-anchor="end">worker-start 派发 / 续发上下文</text>
 
   <!-- B2: Worker (Independent Git Worktree) -->
   <rect x="550" y="282" width="444" height="106" rx="10" fill="#ffffff" stroke="#8f8d88" stroke-width="1.6"/>
   <g class="sans" text-anchor="middle">
     <text x="772" y="311" font-size="16.5" font-weight="700" fill="#191c23">Worker（独立 Git Worktree 分支）</text>
     <text x="772" y="338" font-size="14" fill="#4c5361">隔离目录改代码 · 跑构建与测试 · 内置浏览器截屏自检</text>
-    <text x="772" y="365" font-size="12.5" fill="#687080">完成后经编排邮箱回传结构化结果（worker_done） · 不污染主对话</text>
+    <text x="772" y="365" font-size="12.5" fill="#687080">完成后经编排邮箱回传 worker_done · 不污染主对话</text>
   </g>
 
   <!-- Arrow from Worker to Reviewer -->
@@ -165,8 +165,8 @@
   <rect x="550" y="562" width="444" height="96" rx="10" fill="#eef3fc" stroke="#244dd2" stroke-width="1.8"/>
   <g class="sans" text-anchor="middle">
     <text x="772" y="591" font-size="16.5" font-weight="700" fill="#1c3dab">Needs you · 人工决策闸门</text>
-    <text x="772" y="617" font-size="14" fill="#191c23">挂起等待开发者拍板后，才执行推送、合入或对外发布</text>
-    <text x="772" y="640" font-size="12.5" fill="#4c5361">PR Approve / Merge 与单次批量操作严格限域在当前授权内</text>
+    <text x="772" y="617" font-size="14" fill="#191c23">Bot 主动挂起等待拍板后，再执行推送、合入或对外发布</text>
+    <text x="772" y="640" font-size="12.5" fill="#4c5361">显式确认交互原语 · PR 审批/合并与批量操作严格按指令限域</text>
   </g>
 
   <!-- ==================== BOTTOM BOUNDARY COMPARISON ==================== -->
@@ -175,11 +175,11 @@
 
   <!-- Left: Program Hard Boundaries -->
   <circle cx="54" cy="722" r="5" fill="#244dd2"/>
-  <text x="68" y="727" class="sans" font-size="15" font-weight="700" fill="#191c23">程序级硬边界（运行时与权限强约束）</text>
-  <text x="48" y="756" class="sans" font-size="13.5" fill="#4c5361">Worktree 隔离 · 双身份（本人 / Slack Bot）· 合并与发布门禁</text>
+  <text x="68" y="727" class="sans" font-size="15" font-weight="700" fill="#191c23">程序级硬边界（运行时与外部权限约束）</text>
+  <text x="48" y="756" class="sans" font-size="13" fill="#4c5361">Worktree 隔离 · 连接器身份与权限 · 只读巡检与分支保护</text>
 
   <!-- Right: Prompt Soft Conventions -->
   <circle cx="546" cy="722" r="5" fill="#8f8d88"/>
   <text x="560" y="727" class="sans" font-size="15" font-weight="700" fill="#191c23">提示词级软约定（SOUL.md / MEMORY.md）</text>
-  <text x="540" y="756" class="sans" font-size="13.5" fill="#4c5361">监控范围、汇报格式、回源查状态与单次限域，需人工闸门兜底</text>
+  <text x="540" y="756" class="sans" font-size="13" fill="#4c5361">PR 审批/合并须指令 · Needs you 主动挂起 · 回源查状态与单次限域</text>
 </svg>
